@@ -1,0 +1,2944 @@
+{
+  "provinces": [
+    {
+      "id": "koshi",
+      "name": "Koshi",
+      "allocatedRs": 38400000000,
+      "spentRs": 24576000000,
+      "contracts": 1864,
+      "largestWork": {
+        "title": "Dharan–Ilam road upgrading",
+        "palika": "Dharan Sub-Metropolitan",
+        "amountRs": 184000000
+      }
+    },
+    {
+      "id": "madhesh",
+      "name": "Madhesh",
+      "allocatedRs": 41200000000,
+      "spentRs": 29252000000,
+      "contracts": 1972,
+      "largestWork": {
+        "title": "Pathlaiya–Birgunj access road",
+        "palika": "Birgunj Metropolitan",
+        "amountRs": 224000000
+      }
+    },
+    {
+      "id": "bagmati",
+      "name": "Bagmati",
+      "allocatedRs": 59600000000,
+      "spentRs": 44104000000,
+      "contracts": 2418,
+      "largestWork": {
+        "title": "Kathmandu Valley wastewater trunk main",
+        "palika": "Kathmandu Metropolitan",
+        "amountRs": 362000000
+      }
+    },
+    {
+      "id": "gandaki",
+      "name": "Gandaki",
+      "allocatedRs": 34800000000,
+      "spentRs": 23316000000,
+      "contracts": 1596,
+      "largestWork": {
+        "title": "Pokhara–Baglung road segment",
+        "palika": "Pokhara Metropolitan",
+        "amountRs": 198000000
+      }
+    },
+    {
+      "id": "lumbini",
+      "name": "Lumbini",
+      "allocatedRs": 45600000000,
+      "spentRs": 31464000000,
+      "contracts": 1988,
+      "largestWork": {
+        "title": "Butwal–Bhairahawa corridor",
+        "palika": "Butwal Sub-Metropolitan",
+        "amountRs": 213000000
+      }
+    },
+    {
+      "id": "karnali",
+      "name": "Karnali",
+      "allocatedRs": 21800000000,
+      "spentRs": 12644000000,
+      "contracts": 1104,
+      "largestWork": {
+        "title": "Surkhet–Dailekh road",
+        "palika": "Birendra Nagar Municipality",
+        "amountRs": 124800000
+      }
+    },
+    {
+      "id": "sudurpashchim",
+      "name": "Sudurpashchim",
+      "allocatedRs": 43200000000,
+      "spentRs": 27216000000,
+      "contracts": 1538,
+      "largestWork": {
+        "title": "Mahakali bridge approach road",
+        "palika": "Bhimdatta Municipality",
+        "amountRs": 173500000
+      }
+    }
+  ],
+  "national": {
+    "contracts": 12480,
+    "allocatedRs": 284600000000,
+    "spentRs": 192572000000,
+    "behindSchedule": 214
+  },
+  "palikas": [
+    {
+      "id": "kathmandu-metro",
+      "code": "KMC",
+      "name": "Kathmandu Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "bagmati",
+      "district": "Kathmandu",
+      "wards": 32,
+      "openContracts": 412
+    },
+    {
+      "id": "pokhara-metro",
+      "code": "PKR",
+      "name": "Pokhara Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "gandaki",
+      "district": "Kaski",
+      "wards": 33,
+      "openContracts": 386
+    },
+    {
+      "id": "biratnagar-metro",
+      "code": "BRT",
+      "name": "Biratnagar Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "koshi",
+      "district": "Morang",
+      "wards": 19,
+      "openContracts": 298
+    },
+    {
+      "id": "birgunj-metro",
+      "code": "BRG",
+      "name": "Birgunj Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "madhesh",
+      "district": "Parsa",
+      "wards": 32,
+      "openContracts": 354
+    },
+    {
+      "id": "bharatpur-metro",
+      "code": "BTP",
+      "name": "Bharatpur Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "bagmati",
+      "district": "Chitwan",
+      "wards": 29,
+      "openContracts": 311
+    },
+    {
+      "id": "dhangadhi-sub",
+      "code": "DNG",
+      "name": "Dhangadhi Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "sudurpashchim",
+      "district": "Kailali",
+      "wards": 19,
+      "openContracts": 274
+    },
+    {
+      "id": "butwal-sub",
+      "code": "BTW",
+      "name": "Butwal Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "lumbini",
+      "district": "Rupandehi",
+      "wards": 19,
+      "openContracts": 286
+    },
+    {
+      "id": "dharan-sub",
+      "code": "DRN",
+      "name": "Dharan Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "koshi",
+      "district": "Sunsari",
+      "wards": 20,
+      "openContracts": 263
+    },
+    {
+      "id": "nepalgunj-sub",
+      "code": "NPJ",
+      "name": "Nepalgunj Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "lumbini",
+      "district": "Banke",
+      "wards": 23,
+      "openContracts": 301
+    },
+    {
+      "id": "birendra-nagar",
+      "code": "BIR",
+      "name": "Birendra Nagar Municipality",
+      "type": "Municipality",
+      "provinceId": "karnali",
+      "district": "Surkhet",
+      "wards": 12,
+      "openContracts": 118
+    },
+    {
+      "id": "suryabinayak",
+      "code": "SBM",
+      "name": "Suryabinayak Municipality",
+      "type": "Municipality",
+      "provinceId": "bagmati",
+      "district": "Bhaktapur",
+      "wards": 11,
+      "openContracts": 89
+    },
+    {
+      "id": "bhaktapur-metro",
+      "code": "BKT",
+      "name": "Bhaktapur Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "bagmati",
+      "district": "Bhaktapur",
+      "wards": 10,
+      "openContracts": 176
+    },
+    {
+      "id": "lalitpur-metro",
+      "code": "LAL",
+      "name": "Lalitpur Metropolitan City",
+      "type": "Metropolitan City",
+      "provinceId": "bagmati",
+      "district": "Lalitpur",
+      "wards": 29,
+      "openContracts": 342
+    },
+    {
+      "id": "hetauda-sub",
+      "code": "HET",
+      "name": "Hetauda Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "bagmati",
+      "district": "Makwanpur",
+      "wards": 19,
+      "openContracts": 228
+    },
+    {
+      "id": "itahari-sub",
+      "code": "ITA",
+      "name": "Itahari Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "koshi",
+      "district": "Sunsari",
+      "wards": 22,
+      "openContracts": 247
+    },
+    {
+      "id": "janakpur-sub",
+      "code": "JAN",
+      "name": "Janakpurdham Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "madhesh",
+      "district": "Dhanusha",
+      "wards": 25,
+      "openContracts": 289
+    },
+    {
+      "id": "ghorahi-sub",
+      "code": "GHR",
+      "name": "Ghorahi Sub-Metropolitan City",
+      "type": "Sub-Metropolitan City",
+      "provinceId": "lumbini",
+      "district": "Dang",
+      "wards": 19,
+      "openContracts": 203
+    },
+    {
+      "id": "thaha",
+      "code": "THA",
+      "name": "Thaha Municipality",
+      "type": "Municipality",
+      "provinceId": "bagmati",
+      "district": "Makwanpur",
+      "wards": 12,
+      "openContracts": 96
+    }
+  ],
+  "contracts": [
+    {
+      "id": "sbm-2079-w7-014",
+      "code": "SBM/2079/W7-014",
+      "title": "Ward 7 road rehabilitation",
+      "palikaId": "suryabinayak",
+      "ward": 7,
+      "formerVdc": "Chitapole",
+      "contractor": "Shrestha Nirman Sewa Pvt. Ltd.",
+      "contractorPan": "304182776",
+      "sector": "Road",
+      "approvedRs": 14860000,
+      "disbursedPct": 73,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2079-04-18",
+      "verifiedDate": "2082-01-08",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "road",
+      "description": "Resurfacing of the Suryabinayak–Chitapole road in Ward 7 (1.9 km): asphalt paving, drainage and footpath works.",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-10",
+          "amountRs": 4210000,
+          "voucher": "VCH-2081-114",
+          "paidDate": "2081-10-15",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-11–2081-12",
+          "amountRs": 3845000,
+          "voucher": "VCH-2081-201",
+          "paidDate": "2081-12-20",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-3",
+          "period": "2082-01–2082-02",
+          "amountRs": 2793000,
+          "voucher": "VCH-2082-009",
+          "paidDate": "2082-02-08",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-4",
+          "period": "2082-02–now",
+          "amountRs": 1840000,
+          "amountLabel": "Rs 18,40,000 claimed",
+          "status": "UNDER MEASUREMENT"
+        }
+      ]
+    },
+    {
+      "id": "kmc-2080-w12-045",
+      "code": "KMC/2080/W12-045",
+      "title": "Ring road drainage upgrade",
+      "palikaId": "kathmandu-metro",
+      "ward": 12,
+      "contractor": "KC Infrabuild",
+      "sector": "Drainage",
+      "approvedRs": 48500000,
+      "disbursedPct": 57,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2080-02-11",
+      "verifiedDate": "2082-01-19",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "road",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 17139900,
+          "voucher": "VCH-2081-184",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10505100,
+          "voucher": "VCH-2082-166",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "pkr-2081-w9-118",
+      "code": "PKR/2081/W9-118",
+      "title": "Lakeside drainage improvement",
+      "palikaId": "pokhara-metro",
+      "ward": 9,
+      "contractor": "Tamang Construction",
+      "sector": "Drainage",
+      "approvedRs": 23400000,
+      "disbursedPct": 66,
+      "dueDate": "2082-04-11",
+      "agreementDate": "2081-01-28",
+      "verifiedDate": "2081-12-30",
+      "engineer": "D. Sharma",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 9575280,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 5868720,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2080-w3-221",
+      "code": "SBM/2080/W3-221",
+      "title": "Ward 3 water main replacement",
+      "palikaId": "suryabinayak",
+      "ward": 3,
+      "formerVdc": "Gundu",
+      "contractor": "Maharjan Builders",
+      "sector": "Water",
+      "approvedRs": 8640000,
+      "disbursedPct": 41,
+      "dueDate": "2082-01-19",
+      "agreementDate": "2080-06-03",
+      "verifiedDate": "2081-11-25",
+      "engineer": "S. Maharjan",
+      "status": "behind",
+      "behindDays": 41,
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 2196288,
+          "voucher": "VCH-2081-121",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1346112,
+          "voucher": "VCH-2082-49",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brg-2081-w5-076",
+      "code": "BRG/2081/W5-076",
+      "title": "Simara corridor widening",
+      "palikaId": "birgunj-metro",
+      "ward": 5,
+      "contractor": "Himalayan Road Builders",
+      "sector": "Road",
+      "approvedRs": 61200000,
+      "disbursedPct": 48,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-03-17",
+      "verifiedDate": "2082-01-05",
+      "engineer": "P. Jha",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 18213120,
+          "voucher": "VCH-2081-135",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 11162880,
+          "voucher": "VCH-2082-75",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bkt-2081-w4-052",
+      "code": "BKT/2081/W4-052",
+      "title": "Heritage lane repaving",
+      "palikaId": "bhaktapur-metro",
+      "ward": 4,
+      "contractor": "KC Heritage Works",
+      "sector": "Heritage",
+      "approvedRs": 6215000,
+      "disbursedPct": 88,
+      "dueDate": "2082-03-28",
+      "agreementDate": "2081-05-09",
+      "verifiedDate": "2082-01-22",
+      "engineer": "A. Suwal",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 3390904,
+          "voucher": "VCH-2081-128",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 2078296,
+          "voucher": "VCH-2082-62",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "dng-2079-w7-031",
+      "code": "DNG/2079/W7-031",
+      "title": "Attariya road resurfacing",
+      "palikaId": "dhangadhi-sub",
+      "ward": 7,
+      "contractor": "Gurung Builders",
+      "sector": "Road",
+      "approvedRs": 19600000,
+      "disbursedPct": 100,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2079-09-14",
+      "verifiedDate": "2081-12-03",
+      "engineer": "H. Bohara",
+      "status": "completed",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 12152000,
+          "voucher": "VCH-2081-149",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 7448000,
+          "voucher": "VCH-2082-101",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bir-2081-w2-014",
+      "code": "BIR/2081/W2-014",
+      "title": "Solar street lights",
+      "palikaId": "birendra-nagar",
+      "ward": 2,
+      "contractor": "Himalayan Electrical",
+      "sector": "Lighting",
+      "approvedRs": 7420000,
+      "disbursedPct": 22,
+      "dueDate": "2082-05-08",
+      "agreementDate": "2081-04-22",
+      "verifiedDate": "2081-12-18",
+      "engineer": "K. Rokaya",
+      "status": "ongoing",
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1012088,
+          "voucher": "VCH-2081-114",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 620312,
+          "voucher": "VCH-2082-36",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2080-w7-102",
+      "code": "SBM/2080/W7-102",
+      "title": "Chitapole footpath construction",
+      "palikaId": "suryabinayak",
+      "ward": 7,
+      "formerVdc": "Chitapole",
+      "contractor": "Tamang Construction",
+      "sector": "Road",
+      "approvedRs": 3840000,
+      "disbursedPct": 34,
+      "dueDate": "2082-04-08",
+      "agreementDate": "2080-08-19",
+      "verifiedDate": "2082-01-26",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 809472,
+          "voucher": "VCH-2081-149",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 496128,
+          "voucher": "VCH-2082-101",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2081-w5-119",
+      "code": "SBM/2081/W5-119",
+      "title": "Ward 5 drainage improvement",
+      "palikaId": "suryabinayak",
+      "ward": 5,
+      "contractor": "Basnet Constructions",
+      "sector": "Drainage",
+      "approvedRs": 4480000,
+      "disbursedPct": 62,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-24",
+      "verifiedDate": "2082-02-02",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1722112,
+          "voucher": "VCH-2081-135",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1055488,
+          "voucher": "VCH-2082-75",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2079-w2-063",
+      "code": "SBM/2079/W2-063",
+      "title": "Ward 2 gravel road upgrading",
+      "palikaId": "suryabinayak",
+      "ward": 2,
+      "contractor": "Shrestha Nirman Sewa",
+      "sector": "Road",
+      "approvedRs": 9725000,
+      "disbursedPct": 100,
+      "dueDate": "2081-11-14",
+      "agreementDate": "2079-05-27",
+      "verifiedDate": "2081-11-14",
+      "engineer": "S. Maharjan",
+      "status": "completed",
+      "photo": "road",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 6029500,
+          "voucher": "VCH-2081-114",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 3695500,
+          "voucher": "VCH-2082-36",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2080-w11-007",
+      "code": "SBM/2080/W11-007",
+      "title": "Ward 11 school block rebuild",
+      "palikaId": "suryabinayak",
+      "ward": 11,
+      "formerVdc": "Viewpoint settlements",
+      "contractor": "Tamang Construction",
+      "sector": "Education",
+      "approvedRs": 21000000,
+      "disbursedPct": 96,
+      "dueDate": "2082-02-02",
+      "agreementDate": "2080-03-30",
+      "verifiedDate": "2082-02-02",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 12499200,
+          "voucher": "VCH-2081-177",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 7660800,
+          "voucher": "VCH-2082-153",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "kmc-2081-w9-310",
+      "code": "KMC/2081/W9-310",
+      "title": "Drinking water main replacement",
+      "palikaId": "kathmandu-metro",
+      "ward": 9,
+      "contractor": "Maharjan Builders",
+      "sector": "Water",
+      "approvedRs": 17275000,
+      "disbursedPct": 63,
+      "dueDate": "2083-01-17",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 6747615,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 4135635,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "kmc-2081-w8-274",
+      "code": "KMC/2081/W8-274",
+      "title": "Solar street lights installation",
+      "palikaId": "kathmandu-metro",
+      "ward": 8,
+      "contractor": "Karki Construction",
+      "sector": "Lighting",
+      "approvedRs": 12645000,
+      "disbursedPct": 21,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "road",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1646379,
+          "voucher": "VCH-2081-156",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1009071,
+          "voucher": "VCH-2082-114",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "pkr-2081-w9-179",
+      "code": "PKR/2081/W9-179",
+      "title": "Ultrasound unit procurement",
+      "palikaId": "pokhara-metro",
+      "ward": 9,
+      "contractor": "Lama Builders",
+      "sector": "Health",
+      "approvedRs": 44110000,
+      "disbursedPct": 65,
+      "dueDate": "2082-07-11",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 17776330,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10895170,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "pkr-2081-w9-357",
+      "code": "PKR/2081/W9-357",
+      "title": "Overhead tank construction",
+      "palikaId": "pokhara-metro",
+      "ward": 9,
+      "contractor": "Himalayan Electrical",
+      "sector": "Water",
+      "approvedRs": 42035000,
+      "disbursedPct": 75,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "H. Bohara",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 19546275,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 11979975,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brt-2081-w14-094",
+      "code": "BRT/2081/W14-094",
+      "title": "Drinking water main replacement",
+      "palikaId": "biratnagar-metro",
+      "ward": 14,
+      "contractor": "Karki Construction",
+      "sector": "Water",
+      "approvedRs": 58235000,
+      "disbursedPct": 47,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "behind",
+      "behindDays": 14,
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 16969679,
+          "voucher": "VCH-2081-198",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10400771,
+          "voucher": "VCH-2082-192",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brt-2081-w18-255",
+      "code": "BRT/2081/W18-255",
+      "title": "School block rebuild",
+      "palikaId": "biratnagar-metro",
+      "ward": 18,
+      "contractor": "KC Heritage Works",
+      "sector": "Education",
+      "approvedRs": 35945000,
+      "disbursedPct": 53,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "D. Sharma",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 11811527,
+          "voucher": "VCH-2081-226",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 7239323,
+          "voucher": "VCH-2082-44",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brg-2081-w13-381",
+      "code": "BRG/2081/W13-381",
+      "title": "Classroom construction",
+      "palikaId": "birgunj-metro",
+      "ward": 13,
+      "contractor": "Himalayan Electrical",
+      "sector": "Education",
+      "approvedRs": 58120000,
+      "disbursedPct": 75,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "K. Rokaya",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 27025800,
+          "voucher": "VCH-2081-191",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 16564200,
+          "voucher": "VCH-2082-179",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brg-2081-w27-014",
+      "code": "BRG/2081/W27-014",
+      "title": "Classroom construction",
+      "palikaId": "birgunj-metro",
+      "ward": 27,
+      "contractor": "KC Infrabuild",
+      "sector": "Education",
+      "approvedRs": 11510000,
+      "disbursedPct": 64,
+      "dueDate": "2082-09-28",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "P. Jha",
+      "status": "behind",
+      "behindDays": 42,
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 4567168,
+          "voucher": "VCH-2081-289",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 2799232,
+          "voucher": "VCH-2082-161",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "brg-2081-w3-160",
+      "code": "BRG/2081/W3-160",
+      "title": "Irrigation channel repair",
+      "palikaId": "birgunj-metro",
+      "ward": 3,
+      "contractor": "Thapa Highway Builders",
+      "sector": "Irrigation",
+      "approvedRs": 29625000,
+      "disbursedPct": 100,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "K. Rokaya",
+      "status": "completed",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 18367500,
+          "voucher": "VCH-2081-121",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 11257500,
+          "voucher": "VCH-2082-49",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "btp-2080-w9-304",
+      "code": "BTP/2080/W9-304",
+      "title": "Storm drain construction",
+      "palikaId": "bharatpur-metro",
+      "ward": 9,
+      "contractor": "Maharjan Builders",
+      "sector": "Drainage",
+      "approvedRs": 77910000,
+      "disbursedPct": 22,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "N. Shrestha",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 10626924,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 6513276,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "btp-2081-w6-344",
+      "code": "BTP/2081/W6-344",
+      "title": "Irrigation channel repair",
+      "palikaId": "bharatpur-metro",
+      "ward": 6,
+      "contractor": "KC Infrabuild",
+      "sector": "Irrigation",
+      "approvedRs": 8575000,
+      "disbursedPct": 31,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1648115,
+          "voucher": "VCH-2081-142",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1010135,
+          "voucher": "VCH-2082-88",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "btp-2081-w10-160",
+      "code": "BTP/2081/W10-160",
+      "title": "Ultrasound unit procurement",
+      "palikaId": "bharatpur-metro",
+      "ward": 10,
+      "contractor": "Basnet Constructions",
+      "sector": "Health",
+      "approvedRs": 40435000,
+      "disbursedPct": 71,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "behind",
+      "behindDays": 42,
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 17799487,
+          "voucher": "VCH-2081-170",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10909363,
+          "voucher": "VCH-2082-140",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "dng-2080-w7-238",
+      "code": "DNG/2080/W7-238",
+      "title": "Classroom construction",
+      "palikaId": "dhangadhi-sub",
+      "ward": 7,
+      "contractor": "Karki Construction",
+      "sector": "Education",
+      "approvedRs": 7890000,
+      "disbursedPct": 32,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1565376,
+          "voucher": "VCH-2081-149",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 959424,
+          "voucher": "VCH-2082-101",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "dng-2080-w9-360",
+      "code": "DNG/2080/W9-360",
+      "title": "Health post building repair",
+      "palikaId": "dhangadhi-sub",
+      "ward": 9,
+      "contractor": "Karki Construction",
+      "sector": "Health",
+      "approvedRs": 51845000,
+      "disbursedPct": 23,
+      "dueDate": "2082-09-28",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "ongoing",
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 7393097,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 4531253,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "btw-2080-w16-053",
+      "code": "BTW/2080/W16-053",
+      "title": "School block rebuild",
+      "palikaId": "butwal-sub",
+      "ward": 16,
+      "contractor": "KC Heritage Works",
+      "sector": "Education",
+      "approvedRs": 67070000,
+      "disbursedPct": 67,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "H. Bohara",
+      "status": "behind",
+      "behindDays": 14,
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 27860878,
+          "voucher": "VCH-2081-212",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 17076022,
+          "voucher": "VCH-2082-18",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "btw-2080-w16-387",
+      "code": "BTW/2080/W16-387",
+      "title": "Pipeline extension to new settlements",
+      "palikaId": "butwal-sub",
+      "ward": 16,
+      "contractor": "Shrestha Nirman Sewa",
+      "sector": "Water",
+      "approvedRs": 25555000,
+      "disbursedPct": 68,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "N. Shrestha",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 10773988,
+          "voucher": "VCH-2081-212",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 6603412,
+          "voucher": "VCH-2082-18",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "drn-2080-w10-223",
+      "code": "DRN/2080/W10-223",
+      "title": "Main road blacktopping",
+      "palikaId": "dharan-sub",
+      "ward": 10,
+      "contractor": "Shrestha Nirman Sewa",
+      "sector": "Road",
+      "approvedRs": 26400000,
+      "disbursedPct": 13,
+      "dueDate": "2082-07-11",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "ongoing",
+      "photo": "road",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 2127840,
+          "voucher": "VCH-2081-170",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1304160,
+          "voucher": "VCH-2082-140",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "drn-2081-w7-024",
+      "code": "DRN/2081/W7-024",
+      "title": "School boundary wall and toilets",
+      "palikaId": "dharan-sub",
+      "ward": 7,
+      "contractor": "Thapa Highway Builders",
+      "sector": "Education",
+      "approvedRs": 11050000,
+      "disbursedPct": 34,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 2329340,
+          "voucher": "VCH-2081-149",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1427660,
+          "voucher": "VCH-2082-101",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "drn-2081-w19-235",
+      "code": "DRN/2081/W19-235",
+      "title": "Pipeline extension to new settlements",
+      "palikaId": "dharan-sub",
+      "ward": 19,
+      "contractor": "Karki Construction",
+      "sector": "Water",
+      "approvedRs": 71570000,
+      "disbursedPct": 18,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 7987212,
+          "voucher": "VCH-2081-233",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 4895388,
+          "voucher": "VCH-2082-57",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "npj-2081-w18-283",
+      "code": "NPJ/2081/W18-283",
+      "title": "Open drain covering work",
+      "palikaId": "nepalgunj-sub",
+      "ward": 18,
+      "contractor": "Thapa Highway Builders",
+      "sector": "Drainage",
+      "approvedRs": 23605000,
+      "disbursedPct": 38,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 5561338,
+          "voucher": "VCH-2081-226",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 3408562,
+          "voucher": "VCH-2082-44",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "npj-2081-w12-045",
+      "code": "NPJ/2081/W12-045",
+      "title": "Rest house conservation",
+      "palikaId": "nepalgunj-sub",
+      "ward": 12,
+      "contractor": "Maharjan Builders",
+      "sector": "Heritage",
+      "approvedRs": 17760000,
+      "disbursedPct": 19,
+      "dueDate": "2082-09-28",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 2092128,
+          "voucher": "VCH-2081-184",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1282272,
+          "voucher": "VCH-2082-166",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bir-2080-w1-142",
+      "code": "BIR/2080/W1-142",
+      "title": "Open drain covering work",
+      "palikaId": "birendra-nagar",
+      "ward": 1,
+      "contractor": "Tamang Construction",
+      "sector": "Drainage",
+      "approvedRs": 59350000,
+      "disbursedPct": 28,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 10303160,
+          "voucher": "VCH-2081-107",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 6314840,
+          "voucher": "VCH-2082-23",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bir-2081-w1-312",
+      "code": "BIR/2081/W1-312",
+      "title": "Solar street lights installation",
+      "palikaId": "birendra-nagar",
+      "ward": 1,
+      "contractor": "Basnet Constructions",
+      "sector": "Lighting",
+      "approvedRs": 61795000,
+      "disbursedPct": 72,
+      "dueDate": "2082-09-28",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "K. Rokaya",
+      "status": "ongoing",
+      "photo": "road",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 27585288,
+          "voucher": "VCH-2081-107",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 16907112,
+          "voucher": "VCH-2082-23",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bir-2081-w1-182",
+      "code": "BIR/2081/W1-182",
+      "title": "Irrigation channel repair",
+      "palikaId": "birendra-nagar",
+      "ward": 1,
+      "contractor": "KC Heritage Works",
+      "sector": "Irrigation",
+      "approvedRs": 49675000,
+      "disbursedPct": 70,
+      "dueDate": "2083-01-17",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 21558950,
+          "voucher": "VCH-2081-107",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 13213550,
+          "voucher": "VCH-2082-23",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2081-w3-030",
+      "code": "SBM/2081/W3-030",
+      "title": "Drinking water main replacement",
+      "palikaId": "suryabinayak",
+      "ward": 3,
+      "contractor": "Poudel & Sons",
+      "sector": "Water",
+      "approvedRs": 15835000,
+      "disbursedPct": 34,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "K. Rokaya",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 3338018,
+          "voucher": "VCH-2081-121",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 2045882,
+          "voucher": "VCH-2082-49",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2080-w10-203",
+      "code": "SBM/2080/W10-203",
+      "title": "Drinking water main replacement",
+      "palikaId": "suryabinayak",
+      "ward": 10,
+      "contractor": "Lama Builders",
+      "sector": "Water",
+      "approvedRs": 16410000,
+      "disbursedPct": 57,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "N. Shrestha",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 5799294,
+          "voucher": "VCH-2081-170",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 3554406,
+          "voucher": "VCH-2082-140",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "sbm-2080-w9-172",
+      "code": "SBM/2080/W9-172",
+      "title": "Rest house conservation",
+      "palikaId": "suryabinayak",
+      "ward": 9,
+      "contractor": "Himalayan Electrical",
+      "sector": "Heritage",
+      "approvedRs": 36460000,
+      "disbursedPct": 76,
+      "dueDate": "2083-01-17",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "behind",
+      "behindDays": 23,
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 17179952,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10529648,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bkt-2081-w8-268",
+      "code": "BKT/2081/W8-268",
+      "title": "Rest house conservation",
+      "palikaId": "bhaktapur-metro",
+      "ward": 8,
+      "contractor": "Karki Construction",
+      "sector": "Heritage",
+      "approvedRs": 60280000,
+      "disbursedPct": 28,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "P. Jha",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 10464608,
+          "voucher": "VCH-2081-156",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 6413792,
+          "voucher": "VCH-2082-114",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bkt-2080-w8-095",
+      "code": "BKT/2080/W8-095",
+      "title": "Open drain covering work",
+      "palikaId": "bhaktapur-metro",
+      "ward": 8,
+      "contractor": "KC Heritage Works",
+      "sector": "Drainage",
+      "approvedRs": 40960000,
+      "disbursedPct": 81,
+      "dueDate": "2082-07-11",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 20570112,
+          "voucher": "VCH-2081-156",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 12607488,
+          "voucher": "VCH-2082-114",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "bkt-2081-w10-236",
+      "code": "BKT/2081/W10-236",
+      "title": "Ultrasound unit procurement",
+      "palikaId": "bhaktapur-metro",
+      "ward": 10,
+      "contractor": "Tamang Construction",
+      "sector": "Health",
+      "approvedRs": 29045000,
+      "disbursedPct": 55,
+      "dueDate": "2082-03-15",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "behind",
+      "behindDays": 35,
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 9904345,
+          "voucher": "VCH-2081-170",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 6070405,
+          "voucher": "VCH-2082-140",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "lal-2081-w24-164",
+      "code": "LAL/2081/W24-164",
+      "title": "Overhead tank construction",
+      "palikaId": "lalitpur-metro",
+      "ward": 24,
+      "contractor": "Thapa Highway Builders",
+      "sector": "Water",
+      "approvedRs": 63050000,
+      "disbursedPct": 44,
+      "dueDate": "2083-01-17",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "P. Jha",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 17200040,
+          "voucher": "VCH-2081-268",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 10541960,
+          "voucher": "VCH-2082-122",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "lal-2080-w20-301",
+      "code": "LAL/2080/W20-301",
+      "title": "Overhead tank construction",
+      "palikaId": "lalitpur-metro",
+      "ward": 20,
+      "contractor": "Thapa Highway Builders",
+      "sector": "Water",
+      "approvedRs": 33115000,
+      "disbursedPct": 27,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "H. Bohara",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 5543451,
+          "voucher": "VCH-2081-240",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 3397599,
+          "voucher": "VCH-2082-70",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "het-2080-w3-310",
+      "code": "HET/2080/W3-310",
+      "title": "Ultrasound unit procurement",
+      "palikaId": "hetauda-sub",
+      "ward": 3,
+      "contractor": "KC Heritage Works",
+      "sector": "Health",
+      "approvedRs": 44950000,
+      "disbursedPct": 74,
+      "dueDate": "2082-07-11",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "N. Shrestha",
+      "status": "ongoing",
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 20623060,
+          "voucher": "VCH-2081-121",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 12639940,
+          "voucher": "VCH-2082-49",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "het-2080-w4-080",
+      "code": "HET/2080/W4-080",
+      "title": "Drinking water main replacement",
+      "palikaId": "hetauda-sub",
+      "ward": 4,
+      "contractor": "Himalayan Electrical",
+      "sector": "Water",
+      "approvedRs": 9770000,
+      "disbursedPct": 14,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "H. Bohara",
+      "status": "behind",
+      "behindDays": 62,
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 848036,
+          "voucher": "VCH-2081-128",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 519764,
+          "voucher": "VCH-2082-62",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "het-2080-w9-107",
+      "code": "HET/2080/W9-107",
+      "title": "Rest house conservation",
+      "palikaId": "hetauda-sub",
+      "ward": 9,
+      "contractor": "Maharjan Builders",
+      "sector": "Heritage",
+      "approvedRs": 68575000,
+      "disbursedPct": 84,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "R. Adhikari",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 35713860,
+          "voucher": "VCH-2081-163",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 21889140,
+          "voucher": "VCH-2082-127",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "ita-2080-w21-263",
+      "code": "ITA/2080/W21-263",
+      "title": "Open drain covering work",
+      "palikaId": "itahari-sub",
+      "ward": 21,
+      "contractor": "Maharjan Builders",
+      "sector": "Drainage",
+      "approvedRs": 74680000,
+      "disbursedPct": 59,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "D. Sharma",
+      "status": "behind",
+      "behindDays": 14,
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 27317944,
+          "voucher": "VCH-2081-247",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 16743256,
+          "voucher": "VCH-2082-83",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "ita-2080-w19-328",
+      "code": "ITA/2080/W19-328",
+      "title": "Rest house conservation",
+      "palikaId": "itahari-sub",
+      "ward": 19,
+      "contractor": "Himalayan Electrical",
+      "sector": "Heritage",
+      "approvedRs": 45300000,
+      "disbursedPct": 56,
+      "dueDate": "2082-07-11",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "D. Sharma",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 15728160,
+          "voucher": "VCH-2081-233",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 9639840,
+          "voucher": "VCH-2082-57",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "jan-2080-w14-054",
+      "code": "JAN/2080/W14-054",
+      "title": "Health post building repair",
+      "palikaId": "janakpur-sub",
+      "ward": 14,
+      "contractor": "Tamang Construction",
+      "sector": "Health",
+      "approvedRs": 68785000,
+      "disbursedPct": 58,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "behind",
+      "behindDays": 48,
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 24735086,
+          "voucher": "VCH-2081-198",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 15160214,
+          "voucher": "VCH-2082-192",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "jan-2081-w16-146",
+      "code": "JAN/2081/W16-146",
+      "title": "Drinking water main replacement",
+      "palikaId": "janakpur-sub",
+      "ward": 16,
+      "contractor": "Gurung Builders",
+      "sector": "Water",
+      "approvedRs": 48710000,
+      "disbursedPct": 38,
+      "dueDate": "2081-12-03",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "behind",
+      "behindDays": 44,
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 11476076,
+          "voucher": "VCH-2081-212",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 7033724,
+          "voucher": "VCH-2082-18",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "ghr-2081-w19-057",
+      "code": "GHR/2081/W19-057",
+      "title": "Ultrasound unit procurement",
+      "palikaId": "ghorahi-sub",
+      "ward": 19,
+      "contractor": "Himalayan Electrical",
+      "sector": "Health",
+      "approvedRs": 30910000,
+      "disbursedPct": 73,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "behind",
+      "behindDays": 60,
+      "photo": "ward-office",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 13989866,
+          "voucher": "VCH-2081-233",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 8574434,
+          "voucher": "VCH-2082-57",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "ghr-2080-w14-053",
+      "code": "GHR/2080/W14-053",
+      "title": "Heritage lane repaving",
+      "palikaId": "ghorahi-sub",
+      "ward": 14,
+      "contractor": "KC Heritage Works",
+      "sector": "Heritage",
+      "approvedRs": 4940000,
+      "disbursedPct": 62,
+      "dueDate": "2082-06-02",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "D. Sharma",
+      "status": "ongoing",
+      "photo": "bhaktapur",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 1898936,
+          "voucher": "VCH-2081-198",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 1163864,
+          "voucher": "VCH-2082-192",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "tha-2080-w1-357",
+      "code": "THA/2080/W1-357",
+      "title": "Irrigation channel repair",
+      "palikaId": "thaha",
+      "ward": 1,
+      "contractor": "Gurung Builders",
+      "sector": "Irrigation",
+      "approvedRs": 12650000,
+      "disbursedPct": 100,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "A. Suwal",
+      "status": "completed",
+      "photo": "bricklayers",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 7843000,
+          "voucher": "VCH-2081-107",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 4807000,
+          "voucher": "VCH-2082-23",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "tha-2081-w6-229",
+      "code": "THA/2081/W6-229",
+      "title": "Overhead tank construction",
+      "palikaId": "thaha",
+      "ward": 6,
+      "contractor": "Maharjan Builders",
+      "sector": "Water",
+      "approvedRs": 43950000,
+      "disbursedPct": 43,
+      "dueDate": "2082-04-30",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "S. Maharjan",
+      "status": "ongoing",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 11717070,
+          "voucher": "VCH-2081-142",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 7181430,
+          "voucher": "VCH-2082-88",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "id": "tha-2081-w8-348",
+      "code": "THA/2081/W8-348",
+      "title": "Storm drain construction",
+      "palikaId": "thaha",
+      "ward": 8,
+      "contractor": "Karki Construction",
+      "sector": "Drainage",
+      "approvedRs": 79710000,
+      "disbursedPct": 100,
+      "dueDate": "2082-05-20",
+      "agreementDate": "2081-02-08",
+      "verifiedDate": "2082-01-14",
+      "engineer": "D. Sharma",
+      "status": "completed",
+      "photo": "water",
+      "payments": [
+        {
+          "bill": "RB-1",
+          "period": "2081-08–2081-11",
+          "amountRs": 49420200,
+          "voucher": "VCH-2081-156",
+          "paidDate": "2081-11-18",
+          "status": "PAID"
+        },
+        {
+          "bill": "RB-2",
+          "period": "2081-12–2082-02",
+          "amountRs": 30289800,
+          "voucher": "VCH-2082-114",
+          "paidDate": "2082-02-11",
+          "status": "PAID"
+        }
+      ]
+    }
+  ],
+  "suryabinayakWards": [
+    {
+      "ward": 1,
+      "area": "Sipadol",
+      "secretary": "M. Tamang",
+      "hearing": "First Saturday · 11:00",
+      "openContracts": 9
+    },
+    {
+      "ward": 2,
+      "area": "Balkot",
+      "secretary": "K. Maharjan",
+      "hearing": "Last Friday · 13:00",
+      "openContracts": 8
+    },
+    {
+      "ward": 3,
+      "area": "Gundu",
+      "secretary": "A. KC",
+      "hearing": "Second Sunday · 11:00",
+      "openContracts": 7
+    },
+    {
+      "ward": 4,
+      "area": "Dadhikot",
+      "secretary": "S. Basnet",
+      "hearing": "First Saturday · 13:00",
+      "openContracts": 10
+    },
+    {
+      "ward": 5,
+      "area": "Katunje",
+      "secretary": "P. Gurung",
+      "hearing": "Last Saturday · 11:00",
+      "openContracts": 7
+    },
+    {
+      "ward": 6,
+      "area": "Nangle",
+      "secretary": "D. Shrestha",
+      "hearing": "First Friday · 13:00",
+      "openContracts": 8
+    },
+    {
+      "ward": 7,
+      "area": "Suryabinayak–Chitapole",
+      "secretary": "R. Shrestha",
+      "hearing": "First Saturday · 11:00",
+      "openContracts": 13
+    },
+    {
+      "ward": 8,
+      "area": "Jagatebagaicha",
+      "secretary": "N. Poudel",
+      "hearing": "Second Saturday · 11:00",
+      "openContracts": 6
+    },
+    {
+      "ward": 9,
+      "area": "Lokanthali corridor",
+      "secretary": "B. Karki",
+      "hearing": "Last Sunday · 13:00",
+      "openContracts": 8
+    },
+    {
+      "ward": 10,
+      "area": "Kaushaltar",
+      "secretary": "T. Lama",
+      "hearing": "First Sunday · 11:00",
+      "openContracts": 6
+    },
+    {
+      "ward": 11,
+      "area": "Viewpoint settlements",
+      "secretary": "J. Thapa",
+      "hearing": "Second Friday · 13:00",
+      "openContracts": 7
+    }
+  ],
+  "ward7Office": {
+    "province": "Bagmati",
+    "district": "Bhaktapur",
+    "palika": "Suryabinayak Municipality",
+    "ward": 7,
+    "formerVdc": "Chitapole",
+    "address": "Suryabinayak-7, Bhaktapur",
+    "hours": "Sun–Fri, 10:00–17:00",
+    "phone": "+977 1 6612 340",
+    "hearing": "First Saturday, 11:00",
+    "secretary": "R. Shrestha",
+    "openContracts": 13,
+    "allocatedLabel": "Rs 14,20,00,000 allocated",
+    "spentLabel": "73% disbursed"
+  },
+  "formerVdcLookup": [
+    {
+      "name": "Chitapole",
+      "ward": "Ward 7",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Gundu",
+      "ward": "Ward 3",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Dadhikot",
+      "ward": "Ward 4",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Sipadol",
+      "ward": "Ward 1",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Balkot",
+      "ward": "Ward 2",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Katunje",
+      "ward": "Ward 5",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Kaushaltar",
+      "ward": "Ward 10",
+      "palika": "Suryabinayak Municipality",
+      "province": "Bagmati",
+      "district": "Bhaktapur"
+    },
+    {
+      "name": "Baneshwor",
+      "ward": "Ward 31",
+      "palika": "Kathmandu Metropolitan City",
+      "province": "Bagmati",
+      "district": "Kathmandu"
+    },
+    {
+      "name": "Lakeside",
+      "ward": "Ward 6",
+      "palika": "Pokhara Metropolitan City",
+      "province": "Gandaki",
+      "district": "Kaski"
+    },
+    {
+      "name": "Attariya",
+      "ward": "Ward 7",
+      "palika": "Dhangadhi Sub-Metropolitan City",
+      "province": "Sudurpashchim",
+      "district": "Kailali"
+    }
+  ],
+  "recentMeasurements": [
+    {
+      "date": "2082-02-11",
+      "code": "SBM/2079/W7-014",
+      "bill": "RB-3",
+      "amountRs": 2793000,
+      "enteredBy": "S. Maharjan",
+      "status": "VERIFIED"
+    },
+    {
+      "date": "2082-02-06",
+      "code": "SBM/2080/W11-007",
+      "bill": "RB-2",
+      "amountRs": 4620000,
+      "enteredBy": "S. Maharjan",
+      "status": "VERIFIED"
+    },
+    {
+      "date": "2082-02-02",
+      "code": "SBM/2080/W3-221",
+      "bill": "RB-2",
+      "amountRs": 1248000,
+      "enteredBy": "A. KC",
+      "status": "DRAFT"
+    }
+  ],
+  "billsQueue": [
+    {
+      "bill": "RB-4",
+      "code": "SBM/2079/W7-014",
+      "contractTitle": "Ward 7 road rehabilitation",
+      "claimedRs": 1840000,
+      "measuredRs": 1840000,
+      "retentionRs": 92000,
+      "voucher": "VCH-2082-031"
+    },
+    {
+      "bill": "RB-2",
+      "code": "SBM/2080/W7-102",
+      "contractTitle": "Chitapole footpath construction",
+      "claimedRs": 962000,
+      "measuredRs": 940000,
+      "retentionRs": 47000,
+      "voucher": "VCH-2082-032"
+    },
+    {
+      "bill": "RB-1",
+      "code": "SBM/2081/W5-119",
+      "contractTitle": "Ward 5 drainage improvement",
+      "claimedRs": 1105000,
+      "measuredRs": null,
+      "retentionRs": 55250,
+      "voucher": "VCH-2082-033"
+    }
+  ],
+  "paidBills": [
+    {
+      "date": "2082-02-08",
+      "bill": "RB-3",
+      "code": "SBM/2079/W7-014",
+      "amountRs": 2793000,
+      "voucher": "VCH-2082-009",
+      "paidBy": "Accounts Section"
+    },
+    {
+      "date": "2081-12-20",
+      "bill": "RB-2",
+      "code": "SBM/2079/W7-014",
+      "amountRs": 3845000,
+      "voucher": "VCH-2081-201",
+      "paidBy": "Accounts Section"
+    },
+    {
+      "date": "2081-10-15",
+      "bill": "RB-1",
+      "code": "SBM/2079/W7-014",
+      "amountRs": 4210000,
+      "voucher": "VCH-2081-114",
+      "paidBy": "Accounts Section"
+    },
+    {
+      "date": "2082-02-06",
+      "bill": "RB-2",
+      "code": "SBM/2080/W11-007",
+      "amountRs": 4620000,
+      "voucher": "VCH-2082-004",
+      "paidBy": "Accounts Section"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "title": "Agreement and rate analysis",
+      "code": "SBM/2079/W7-014",
+      "contractLabel": "Ward 7 road rehabilitation",
+      "kind": "Agreement",
+      "meta": "14 pp · PDF",
+      "addedBy": "Office of the CAO",
+      "addedDate": "2079-04-18",
+      "visibility": "PUBLIC",
+      "fileName": "agreement-sbm-2079-w7-014.pdf",
+      "pages": "14",
+      "size": "2.4 MB"
+    },
+    {
+      "id": "doc-2",
+      "title": "Measurement book MB-114",
+      "code": "SBM/2079/W7-014",
+      "contractLabel": "Ward 7 road rehabilitation",
+      "kind": "Measurement book",
+      "meta": "22 pp · PDF",
+      "addedBy": "S. Maharjan",
+      "addedDate": "2082-02-11",
+      "visibility": "PUBLIC",
+      "fileName": "mb-114-sbm-2079-w7-014.pdf",
+      "pages": "22",
+      "size": "3.1 MB"
+    },
+    {
+      "id": "doc-3",
+      "title": "Site photos — 2082-02-11 batch (4)",
+      "code": "SBM/2079/W7-014",
+      "contractLabel": "Ward 7 road rehabilitation",
+      "kind": "Site photos",
+      "meta": "4 photos",
+      "addedBy": "S. Maharjan",
+      "addedDate": "2082-02-11",
+      "visibility": "PUBLIC",
+      "fileName": "site-photos-2082-02-11.zip",
+      "pages": "4 photos",
+      "size": "6.8 MB"
+    },
+    {
+      "id": "doc-4",
+      "title": "Completion report",
+      "code": "SBM/2080/W11-007",
+      "contractLabel": "Ward 11 school block rebuild",
+      "kind": "Completion report",
+      "meta": "9 pp · PDF",
+      "addedBy": "S. Maharjan",
+      "addedDate": "2082-02-13",
+      "visibility": "DRAFT",
+      "fileName": "completion-sbm-2080-w11-007.pdf",
+      "pages": "9",
+      "size": "1.6 MB"
+    },
+    {
+      "id": "doc-5",
+      "title": "Ward hearing minutes — January 2082",
+      "code": "Ward 7 office",
+      "contractLabel": "Suryabinayak Ward 7",
+      "kind": "Hearing minutes",
+      "meta": "6 pp · PDF",
+      "addedBy": "R. Shrestha",
+      "addedDate": "2082-01-28",
+      "visibility": "PUBLIC",
+      "fileName": "hearing-minutes-2082-01.pdf",
+      "pages": "6",
+      "size": "0.9 MB"
+    },
+    {
+      "id": "doc-6",
+      "title": "Rate analysis — drainage items",
+      "code": "SBM/2081/W5-119",
+      "contractLabel": "Ward 5 drainage improvement",
+      "kind": "Rate analysis",
+      "meta": "8 pp · PDF",
+      "addedBy": "A. KC",
+      "addedDate": "2082-02-02",
+      "visibility": "DRAFT",
+      "fileName": "rate-analysis-sbm-2081-w5-119.pdf",
+      "pages": "8",
+      "size": "1.2 MB"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-2082-114",
+      "ward": 7,
+      "status": "OPEN",
+      "question": "When will the Chitapole footpath be repaired? Our children walk on the road edge.",
+      "detail": "Ward 7 road contract",
+      "askedDate": "2082-02-09",
+      "dueLabel": "reply due today",
+      "dueKind": "today",
+      "contractCode": "SBM/2079/W7-014",
+      "contractTitle": "Ward 7 road rehabilitation",
+      "askedBy": "A Ward 7 resident",
+      "draftReply": "Footpath work on this stretch is measured under bill RB-4 and restarts after the Ward 3 water main crossing. We expect it complete with the road contract, by 2082-03-15. — Ward office"
+    },
+    {
+      "id": "Q-2082-109",
+      "ward": 3,
+      "status": "OPEN",
+      "question": "When will drinking water reach Tallo Gundu?",
+      "detail": "Ward 3 water main",
+      "askedDate": "2082-02-06",
+      "dueLabel": "reply due 2082-02-13",
+      "dueKind": "overdue",
+      "contractCode": "SBM/2080/W3-221",
+      "contractTitle": "Ward 3 water main replacement",
+      "askedBy": "A Ward 3 resident",
+      "draftReply": ""
+    },
+    {
+      "id": "Q-2082-121",
+      "ward": 11,
+      "status": "OPEN",
+      "question": "Will the school block open before the new term?",
+      "detail": "Ward 11 school block",
+      "askedDate": "2082-02-12",
+      "dueLabel": "reply due 2082-02-17",
+      "dueKind": "date",
+      "contractCode": "SBM/2080/W11-007",
+      "contractTitle": "Ward 11 school block rebuild",
+      "askedBy": "A Ward 11 parent",
+      "draftReply": ""
+    },
+    {
+      "id": "Q-2082-098",
+      "ward": 7,
+      "status": "ANSWERED",
+      "question": "Why is there a black patch on the new road?",
+      "detail": "Ward 7 road contract",
+      "askedDate": "2082-01-30",
+      "dueLabel": "answered 2082-02-03",
+      "dueKind": "done",
+      "contractCode": "SBM/2079/W7-014",
+      "contractTitle": "Ward 7 road rehabilitation",
+      "askedBy": "A Ward 7 resident",
+      "draftReply": "",
+      "reply": "That patch is a utility trench reinstatement by the water crew. It is measured under the Ward 3 water main contract and will be resurfaced with the road works. — Ward office",
+      "answeredInfo": "Answered 2082-02-03 · R. Shrestha"
+    },
+    {
+      "id": "Q-2082-087",
+      "ward": 5,
+      "status": "ANSWERED",
+      "question": "Drainage cleaning schedule for Katunje?",
+      "detail": "Ward 5 drainage",
+      "askedDate": "2082-01-22",
+      "dueLabel": "answered 2082-01-27",
+      "dueKind": "done",
+      "contractCode": "SBM/2081/W5-119",
+      "contractTitle": "Ward 5 drainage improvement",
+      "askedBy": "A Ward 5 resident",
+      "draftReply": "",
+      "reply": "Drain cleaning for Katunje is scheduled in the first week of Chaitra, before the monsoon. The schedule will be posted on the Ward 5 notice board and here. — Ward office",
+      "answeredInfo": "Answered 2082-01-27 · S. Maharjan"
+    }
+  ],
+  "publishedLog": [
+    {
+      "date": "2082-02-13",
+      "code": "SBM/2080/W11-007",
+      "update": "Completion report published",
+      "type": "DOCUMENT",
+      "by": "S. Maharjan"
+    },
+    {
+      "date": "2082-02-11",
+      "code": "SBM/2079/W7-014",
+      "update": "Measurement entered — 211 m asphalt laid",
+      "type": "MEASUREMENT",
+      "by": "S. Maharjan"
+    },
+    {
+      "date": "2082-02-11",
+      "code": "SBM/2079/W7-014",
+      "update": "Site photos verified (4)",
+      "type": "PHOTO",
+      "by": "R. Shrestha"
+    },
+    {
+      "date": "2082-02-08",
+      "code": "SBM/2079/W7-014",
+      "update": "Bill RB-3 paid · VCH-2082-009",
+      "type": "BILL PAID",
+      "by": "Accounts Section"
+    },
+    {
+      "date": "2082-02-08",
+      "code": "SBM/2080/W3-221",
+      "update": "Progress note added — pipe laying resumed",
+      "type": "NOTE",
+      "by": "A. KC"
+    },
+    {
+      "date": "2082-02-06",
+      "code": "SBM/2079/W7-014",
+      "update": "Correction to RB-3 measurement — asphalt quantity revised to 1,850 m²",
+      "type": "CORRECTION",
+      "by": "S. Maharjan"
+    },
+    {
+      "date": "2082-02-03",
+      "code": "SBM/2079/W7-014",
+      "update": "Reply published (Q-2082-098)",
+      "type": "REPLY",
+      "by": "R. Shrestha"
+    },
+    {
+      "date": "2082-02-02",
+      "code": "SBM/2081/W5-119",
+      "update": "Measurement entered — 140 m drain",
+      "type": "MEASUREMENT",
+      "by": "S. Maharjan"
+    },
+    {
+      "date": "2082-01-27",
+      "code": "SBM/2081/W5-119",
+      "update": "Reply published (Q-2082-087)",
+      "type": "REPLY",
+      "by": "S. Maharjan"
+    }
+  ],
+  "dashboardQueue": [
+    {
+      "id": "q-rb4",
+      "codeLine": "SBM/2079/W7-014 · BILL RB-4",
+      "title": "Measurement for bill RB-4",
+      "detail": "Rs 18,40,000 claimed · submitted by contractor",
+      "dueLabel": "Today",
+      "dueKind": "today",
+      "actionLabel": "Review measurement →",
+      "href": "/staff/bills"
+    },
+    {
+      "id": "q-w3-note",
+      "codeLine": "SBM/2080/W3-221 · PROGRESS NOTE",
+      "title": "Ward 3 water main is 41 days behind",
+      "detail": "Engineer note required before the next bill",
+      "dueLabel": "Due 2082-02-12",
+      "dueKind": "overdue",
+      "actionLabel": "Add update →",
+      "href": "/dashboard"
+    },
+    {
+      "id": "q-114",
+      "codeLine": "Q-2082-114 · CITIZEN QUESTION",
+      "title": "“When will the Chitapole footpath be repaired?”",
+      "detail": "Asked by a Ward 7 resident · reply due today",
+      "dueLabel": "2082-02-09",
+      "dueKind": "date",
+      "actionLabel": "Draft reply →",
+      "href": "/staff/questions"
+    },
+    {
+      "id": "q-w11-comp",
+      "codeLine": "SBM/2080/W11-007 · COMPLETION",
+      "title": "Completion report ready to publish",
+      "detail": "School block rebuild · 96% disbursed",
+      "dueLabel": "2082-02-13",
+      "dueKind": "date",
+      "actionLabel": "Publish →",
+      "href": "/staff/documents"
+    }
+  ],
+  "measurementBills": [
+    {
+      "bill": "RB-4",
+      "code": "SBM/2079/W7-014",
+      "contractTitle": "Ward 7 road rehabilitation",
+      "claimedRs": 1840000,
+      "dueLabel": "due today",
+      "dueKind": "today",
+      "measured": true,
+      "items": [
+        {
+          "name": "Asphalt wearing course",
+          "unit": "m²",
+          "qty": 1850,
+          "rateRs": 640
+        },
+        {
+          "name": "Drainage pipes",
+          "unit": "m",
+          "qty": 320,
+          "rateRs": 1225
+        },
+        {
+          "name": "Footpath concrete",
+          "unit": "m²",
+          "qty": 240,
+          "rateRs": 1100
+        }
+      ]
+    },
+    {
+      "bill": "RB-2",
+      "code": "SBM/2080/W7-102",
+      "contractTitle": "Chitapole footpath construction",
+      "claimedRs": 962000,
+      "dueLabel": "due 2082-02-18",
+      "dueKind": "date",
+      "measured": true,
+      "items": [
+        {
+          "name": "Footpath concrete",
+          "unit": "m²",
+          "qty": 430,
+          "rateRs": 1100
+        },
+        {
+          "name": "Kerb stones",
+          "unit": "m",
+          "qty": 210,
+          "rateRs": 1800
+        },
+        {
+          "name": "Trench excavation (lump sum)",
+          "unit": "LS",
+          "qty": 1,
+          "rateRs": 111000
+        }
+      ]
+    },
+    {
+      "bill": "RB-1",
+      "code": "SBM/2081/W5-119",
+      "contractTitle": "Ward 5 drainage improvement",
+      "claimedRs": 1105000,
+      "dueLabel": "due 2082-02-21",
+      "dueKind": "date",
+      "measured": false,
+      "items": [
+        {
+          "name": "Drain pipes",
+          "unit": "m",
+          "qty": 260,
+          "rateRs": 2700
+        },
+        {
+          "name": "Inspection chambers (lump sum)",
+          "unit": "LS",
+          "qty": 1,
+          "rateRs": 403000
+        }
+      ]
+    }
+  ],
+  "contractorSubmissions": [
+    {
+      "date": "2082-02-11",
+      "code": "SBM/2079/W7-014",
+      "update": "Bill RB-4 claim submitted — 211 m asphalt, drainage and footpath items",
+      "amountLabel": "Rs 18,40,000 claimed",
+      "status": "WITH ENGINEER",
+      "contractor": "Shrestha Nirman Sewa Pvt. Ltd."
+    },
+    {
+      "date": "2082-02-11",
+      "code": "SBM/2079/W7-014",
+      "update": "Site photos (4) submitted for verification",
+      "amountLabel": "4 photos",
+      "status": "VERIFIED",
+      "contractor": "Shrestha Nirman Sewa Pvt. Ltd."
+    },
+    {
+      "date": "2082-02-06",
+      "code": "SBM/2079/W7-014",
+      "update": "Progress note — asphalt laying resumed after rain break",
+      "amountLabel": "Note",
+      "status": "PUBLISHED",
+      "contractor": "Shrestha Nirman Sewa Pvt. Ltd."
+    },
+    {
+      "date": "2082-01-28",
+      "code": "SBM/2079/W7-014",
+      "update": "Bill RB-3 claim submitted",
+      "amountLabel": "Rs 27,93,000 claimed",
+      "status": "PUBLISHED",
+      "contractor": "Shrestha Nirman Sewa Pvt. Ltd."
+    }
+  ],
+  "contractorQueries": [
+    {
+      "id": "eq-1",
+      "codeLine": "SBM/2079/W7-014 · BILL RB-4",
+      "title": "Footpath quantity to confirm at joint measurement",
+      "detail": "Engineer note: please confirm footpath concrete quantity on site with S. Maharjan before bill RB-4 is verified. Joint measurement is booked for 2082-02-16, 10:00, Chitapole stretch.",
+      "from": "S. Maharjan · Ward Engineer",
+      "date": "2082-02-13",
+      "status": "OPEN",
+      "actionLabel": "Reply to engineer →"
+    },
+    {
+      "id": "eq-2",
+      "codeLine": "SBM/2079/W7-014 · BILL RB-3",
+      "title": "Asphalt quantity corrected in measurement book",
+      "detail": "Correction published 2082-02-06: asphalt quantity revised to 1,850 m² in measurement book MB-114. The original entry stays on the public record. No reply needed — for your noting.",
+      "from": "S. Maharjan · Ward Engineer",
+      "date": "2082-02-06",
+      "status": "CLOSED",
+      "actionLabel": "View published correction →"
+    },
+    {
+      "id": "eq-3",
+      "codeLine": "SBM/2079/W7-014 · SITE PHOTOS",
+      "title": "Site photos verified (4)",
+      "detail": "Photo batch dated 2082-02-11 was verified on site and published the same morning. Photos stay attached to the public contract page.",
+      "from": "R. Shrestha · Ward Secretary",
+      "date": "2082-02-11",
+      "status": "CLOSED",
+      "actionLabel": "View on contract page →"
+    }
+  ]
+}
