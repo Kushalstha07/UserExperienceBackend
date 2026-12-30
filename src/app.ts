@@ -262,6 +262,345 @@ app.get("/api/documents", (_req, res) => {
   })));
 });
 
+/* -------------------------------- auth -------------------------------- */
+
+app.post("/api/auth/login", (req, res) => {
+  const { email, password } = req.body ?? {};
+  if (!email || !password) {
+    res.status(400).json({ error: "Email and password are required" });
+    return;
+  }
+  const user = db.prepare("SELECT * FROM users WHERE email = ?").get(String(email).toLowerCase()) as Row | undefined;
+  if (!user || !bcrypt.compareSync(String(password), user.password_hash)) {
+    res.status(401).json({ error: "Incorrect email or password. Try again, or reset your password." });
+    return;
+  }
+  const authUser = {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    role: user.role,
+    palikaId: user.palika_id,
+    ward: user.ward,
+  };
+  res.json({ token: signToken(authUser), user: authUser });
+});
+
+app.get("/api/auth/me", requireAuth, (req, res) => {
+  res.json(currentUser(req));
+});
+
+/* -------------------------------- staff ------------------------------- */
+
+app.get("/api/staff/contracts", requireStaff, contractListHandler);
+
+app.get("/api/staff/dashboard", requireStaff, (req, res) => {
+  const palikaId = (req.query.palika as string | undefined) ?? "suryabinayak";
+  const ward = Number(req.query.ward ?? 7) || 7;
+  const palika = db.prepare("SELECT * FROM palikas WHERE id = ?").get(palikaId) as Row | undefined;
+  if (!palika) {
+    res.status(404).json({ error: "Local level not found" });
+    return;
+  }
+  const publishedRecent = (db.prepare("SELECT * FROM published_log ORDER BY date DESC, id DESC LIMIT 5").all() as Row[]).map(publishedDto);
+
+  if (palikaId === "suryabinayak" && ward === 7) {
+    const rb4 = db.prepare("SELECT status FROM bills WHERE id = ?").get(billSlug("SBM/2079/W7-014", "RB-4")) as Row | undefined;
+    const q114 = db.prepare("SELECT status FROM questions WHERE id = 'Q-2082-114'").get() as Row | undefined;
+    const queue = (seedData.dashboardQueue as any[]).filter((item) => {
+      if (item.id === "q-rb4" && rb4?.status !== "AWAITING") return false;
+      if (item.id === "q-114" && q114?.status === "ANSWERED") return false;
+      return true;
+    });
+    // KPIs are derived from the workspace tables so they move with every action.
+    // "Open contracts" comes from the ward profile — the same figure citizens
+    // see on the public Ward 7 page — so staff and public never disagree.
+    const openContracts = (db.prepare("SELECT open_contracts FROM suryabinayak_wards WHERE ward = 7").get() as Row | undefined)
+      ?.open_contracts;
+    const awaiting = db.prepare("SELECT COUNT(*) AS n FROM bills WHERE status = 'AWAITING' AND measured_rs IS NULL").get() as Row;
+    const toVerify = db.prepare("SELECT COUNT(*) AS n FROM bills WHERE status = 'AWAITING' AND measured_rs IS NOT NULL").get() as Row;
+    const unanswered = db.prepare("SELECT COUNT(*) AS n FROM questions WHERE status = 'OPEN' AND ward = 7").get() as Row;
+    res.json({
+      scope: { palikaId, ward },
+      kpis: [
+        { label: "Open contracts in Ward 7", value: String(openContracts ?? "") },
+        { label: "Awaiting measurement", value: String(awaiting.n) },
+        { label: "Payments to verify", value: String(toVerify.n) },
+        { label: "Questions unanswered", value: String(unanswered.n), amber: true },
+      ],
+      queue,
+      publishedRecent,
+    });
+    return;
+  }
+
+  const inWard = db
+    .prepare("SELECT * FROM contracts WHERE palika_id = ? AND ward = ? ORDER BY rowid")
+    .all(palikaId, ward) as Row[];
+  const queue = [...inWard]
+    .sort((a, b) => (a.status === "behind" ? -1 : 1) - (b.status === "behind" ? -1 : 1))
+    .slice(0, 4)
+    .map((c) => ({
+      id: c.id,
+      codeLine: `${c.code} · ${String(c.sector).toUpperCase()}`,
+      title: c.title,
+      detail: `${c.contractor} · due ${c.due_date}`,
+      dueLabel: c.status === "behind" ? `${c.behind_days} days behind` : c.due_date,
+      dueKind: c.status === "behind" ? "overdue" : "date",
+      actionLabel: "Open in Contracts →",
+      href: "/staff/contracts",
+    }));
+  res.json({
+    scope: { palikaId, ward },
+    kpis: [
+      { label: `Open contracts in Ward ${ward}`, value: String(inWard.filter((c) => c.status !== "completed").length) },
+      { label: "Awaiting measurement", value: String(inWard.filter((c) => c.status === "ongoing").length) },
+      { label: "Payments to verify", value: String(inWard.filter((c) => c.status === "behind").length) },
+      { label: "Published in palika", value: String(palika.open_contracts) },
+    ],
+    queue,
+    publishedRecent,
+  });
+});
+
+app.get("/api/staff/published", requireStaff, (req, res) => {
+  const type = req.query.type as string | undefined;
+  const contract = req.query.contract as string | undefined;
+  const period = req.query.period as string | undefined;
+  let sql = "SELECT * FROM published_log WHERE 1=1";
+  const args: any[] = [];
+  if (type) { sql += " AND type = ?"; args.push(type); }
+  if (contract) { sql += " AND code = ?"; args.push(contract); }
+  if (period === "week") { sql += " AND date >= '2082-02-08'"; }
+  if (period === "month") { sql += " AND date >= '2082-01-15'"; }
+  sql += " ORDER BY date DESC, id DESC";
+  res.json((db.prepare(sql).all(...args) as Row[]).map(publishedDto));
+});
+
+app.post("/api/staff/published", requireStaff, (req, res) => {
+  const { code, update, type, by } = req.body ?? {};
+  if (!code || !update || !type) {
+    res.status(400).json({ error: "code, update and type are required" });
+    return;
+  }
+  const user = currentUser(req);
+  const row = insertPublished(String(code), String(update), String(type), String(by ?? user.name));
+  res.status(201).json(publishedDto(row));
+});
+
+app.post("/api/staff/publish", requireStaff, (req, res) => {
+  const { contractId, type, note } = req.body ?? {};
+  const contract = db.prepare("SELECT * FROM contracts WHERE id = ?").get(String(contractId ?? "")) as Row | undefined;
+  if (!contract) {
+    res.status(404).json({ error: "Contract not found" });
+    return;
+  }
+  const typeLabel = String(type ?? "Progress note");
+  const update = note ? `${typeLabel} — ${String(note).split("\n")[0].slice(0, 70)}` : typeLabel;
+  const upper = typeLabel.toUpperCase().includes("BILL") ? "BILL PAID"
+    : typeLabel.toUpperCase().includes("MEASURE") ? "MEASUREMENT"
+    : typeLabel.toUpperCase().includes("PHOTO") ? "PHOTO"
+    : typeLabel.toUpperCase().includes("COMPLETION") ? "DOCUMENT"
+    : "NOTE";
+  const row = insertPublished(contract.code, update, upper, currentUser(req).name);
+  res.status(201).json(publishedDto(row));
+});
+
+app.get("/api/staff/measurements", requireStaff, (_req, res) => {
+  const rows = db.prepare("SELECT * FROM measurements ORDER BY id DESC").all() as Row[];
+  res.json(rows.map((m) => ({
+    date: m.date,
+    code: m.code,
+    bill: m.bill,
+    amountRs: m.amount_rs,
+    enteredBy: m.entered_by,
+    status: m.status,
+    items: m.items_json ? JSON.parse(m.items_json) : [],
+    note: m.note ?? undefined,
+  })));
+});
+
+app.post("/api/staff/measurements", requireStaff, (req, res) => {
+  const { code, bill, items, amountRs, status, note } = req.body ?? {};
+  if (!code || !bill) {
+    res.status(400).json({ error: "code and bill are required" });
+    return;
+  }
+  let total = Number(amountRs ?? 0);
+  if (Array.isArray(items) && items.length) {
+    total = items.reduce((a: number, i: any) => a + Number(i.qty ?? 0) * Number(i.rateRs ?? 0), 0);
+  }
+  if (!total) {
+    res.status(422).json({ error: "Measurement total is zero — check quantities" });
+    return;
+  }
+  const user = currentUser(req);
+  const info = db
+    .prepare("INSERT INTO measurements (date,code,bill,amount_rs,entered_by,status,items_json,note) VALUES (?,?,?,?,?,?,?,?)")
+    .run(DEMO_TODAY, String(code), String(bill), Math.round(total), user.name, String(status ?? "ENTERED"), JSON.stringify(items ?? []), note ? String(note) : null);
+  const row = db.prepare("SELECT * FROM measurements WHERE id = ?").get(info.lastInsertRowid) as Row;
+  // A saved (non-draft) measurement is what lets a bill be verified: carry it
+  // onto the bill row and refresh the public claim line. Paid bills never change.
+  if (String(status ?? "ENTERED") !== "DRAFT") {
+    const measured = Math.round(total);
+    const slug = billSlug(String(code), String(bill));
+    const billRow = db.prepare("SELECT id FROM bills WHERE id = ? AND status != 'PAID'").get(slug) as Row | undefined;
+    if (billRow) {
+      db.prepare("UPDATE bills SET measured_rs = ?, retention_rs = ? WHERE id = ?").run(measured, Math.round(measured * 0.05), slug);
+      db.prepare(
+        "UPDATE payments SET amount_rs = ?, amount_label = ? WHERE status != 'PAID' AND bill = ? AND contract_id = (SELECT id FROM contracts WHERE code = ?)"
+      ).run(measured, `Rs ${measured.toLocaleString("en-IN")} measured · awaiting verification`, String(bill), String(code));
+    }
+  }
+  res.status(201).json({
+    date: row.date, code: row.code, bill: row.bill, amountRs: row.amount_rs,
+    enteredBy: row.entered_by, status: row.status, items: JSON.parse(row.items_json || "[]"),
+  });
+});
+
+app.get("/api/staff/bills", requireStaff, (_req, res) => {
+  const queue = db.prepare("SELECT * FROM bills WHERE status = 'AWAITING' ORDER BY rowid").all() as Row[];
+  const paid = db.prepare("SELECT * FROM paid_bills ORDER BY id DESC").all() as Row[];
+  res.json({
+    queue: queue.map((b) => ({
+      id: b.id, bill: b.bill, code: b.code, contractTitle: b.contract_title,
+      claimedRs: b.claimed_rs, measuredRs: b.measured_rs, retentionRs: b.retention_rs, voucher: b.voucher,
+    })),
+    paid: paid.map((p) => ({ date: p.date, bill: p.bill, code: p.code, amountRs: p.amount_rs, voucher: p.voucher, paidBy: p.paid_by })),
+  });
+});
+
+app.post("/api/staff/bills/:id/verify", requireStaff, (req, res) => {
+  const bill = db.prepare("SELECT * FROM bills WHERE id = ?").get(req.params.id) as Row | undefined;
+  if (!bill) {
+    res.status(404).json({ error: "Bill not found" });
+    return;
+  }
+  // Bills move one way: AWAITING -> PAID. A paid bill can never be verified (or paid) again.
+  if (bill.status === "PAID") {
+    res.status(409).json({ error: `Bill ${bill.bill} is already paid — it cannot be verified twice.` });
+    return;
+  }
+  if (bill.measured_rs === null || bill.measured_rs <= 0) {
+    res.status(422).json({ error: "Measurement not entered yet" });
+    return;
+  }
+  if (!req.body?.confirmed) {
+    res.status(422).json({ error: "Confirm the measurement was verified on site" });
+    return;
+  }
+  const voucher = String(req.body.voucher ?? bill.voucher).trim() || bill.voucher;
+  const net = bill.measured_rs - bill.retention_rs;
+  if (net <= 0) {
+    res.status(422).json({ error: "Net payable is zero — check the measured amount and retention" });
+    return;
+  }
+  const contract = db.prepare("SELECT id, approved_rs FROM contracts WHERE code = ?").get(bill.code) as Row | undefined;
+  if (contract) {
+    const paidSoFar = (
+      db.prepare("SELECT COALESCE(SUM(amount_rs), 0) AS n FROM payments WHERE contract_id = ? AND status = 'PAID'").get(contract.id) as Row
+    ).n as number;
+    if (paidSoFar + net > contract.approved_rs) {
+      res.status(422).json({ error: "This payment would exceed the approved contract amount — check the measurement before paying" });
+      return;
+    }
+  }
+  const user = currentUser(req);
+  const label = `Rs ${net.toLocaleString("en-IN")} paid · Rs ${bill.retention_rs.toLocaleString("en-IN")} retention held`;
+  const result = db.transaction(() => {
+    db.prepare("UPDATE bills SET status = 'PAID', voucher = ? WHERE id = ?").run(voucher, bill.id);
+    db.prepare("UPDATE measurements SET status = 'VERIFIED' WHERE bill = ? AND code = ? AND status = 'ENTERED'").run(bill.bill, bill.code);
+    const info = db.prepare("INSERT INTO paid_bills (date,bill,code,amount_rs,voucher,paid_by) VALUES (?,?,?,?,?,?)")
+      .run(DEMO_TODAY, bill.bill, bill.code, net, voucher, "Accounts Section");
+    const paidRow = db.prepare("SELECT * FROM paid_bills WHERE id = ?").get(info.lastInsertRowid) as Row;
+    if (contract) {
+      // The public record moves in the same step, so citizens and the contractor
+      // see the paid bill, its voucher and the new percentage immediately.
+      // Update the "under measurement" placeholder when there is one. A bill name
+      // that already appears as PAID in this contract's history is never
+      // rewritten — the new payment is added as its own entry instead.
+      const rowsForBill = db
+        .prepare("SELECT id, status FROM payments WHERE contract_id = ? AND bill = ? ORDER BY id")
+        .all(contract.id, bill.bill) as Row[];
+      const placeholder = rowsForBill.find((r) => r.status !== "PAID");
+      if (placeholder) {
+        db.prepare("UPDATE payments SET amount_rs = ?, amount_label = ?, voucher = ?, paid_date = ?, status = 'PAID' WHERE id = ?")
+          .run(net, label, voucher, DEMO_TODAY, placeholder.id);
+      } else {
+        db.prepare("INSERT INTO payments (contract_id,bill,period,amount_rs,amount_label,voucher,paid_date,status) VALUES (?,?,?,?,?,?,?,?)")
+          .run(contract.id, bill.bill, DEMO_TODAY.slice(0, 7), net, label, voucher, DEMO_TODAY, "PAID");
+      }
+      const paidTotal = (
+        db.prepare("SELECT COALESCE(SUM(amount_rs), 0) AS n FROM payments WHERE contract_id = ? AND status = 'PAID'").get(contract.id) as Row
+      ).n as number;
+      db.prepare("UPDATE contracts SET disbursed_pct = ? WHERE id = ?")
+        .run(Math.min(100, Math.round((paidTotal / contract.approved_rs) * 100)), contract.id);
+    }
+    const entry = insertPublished(bill.code, `Bill ${bill.bill} paid · ${voucher}`, "BILL PAID", user.name);
+    return { paidRow, entry };
+  })();
+  res.json({
+    paid: { date: result.paidRow.date, bill: result.paidRow.bill, code: result.paidRow.code, amountRs: result.paidRow.amount_rs, voucher: result.paidRow.voucher, paidBy: result.paidRow.paid_by },
+    published: publishedDto(result.entry),
+  });
+});
+
+app.get("/api/staff/documents", requireStaff, (_req, res) => {
+  const rows = db.prepare("SELECT * FROM documents ORDER BY rowid").all() as Row[];
+  res.json(rows.map((d) => ({
+    id: d.id, title: d.title, code: d.code, contractLabel: d.contract_label, kind: d.kind,
+    meta: d.meta, addedBy: d.added_by, addedDate: d.added_date, visibility: d.visibility,
+    fileName: d.file_name, pages: d.pages, size: d.size,
+  })));
+});
+
+app.patch("/api/staff/documents/:id", requireStaff, (req, res) => {
+  const doc = db.prepare("SELECT * FROM documents WHERE id = ?").get(req.params.id) as Row | undefined;
+  if (!doc) {
+    res.status(404).json({ error: "Document not found" });
+    return;
+  }
+  const visibility = String(req.body?.visibility ?? "");
+  if (visibility !== "PUBLIC" && visibility !== "DRAFT") {
+    res.status(400).json({ error: "visibility must be PUBLIC or DRAFT" });
+    return;
+  }
+  db.prepare("UPDATE documents SET visibility = ? WHERE id = ?").run(visibility, doc.id);
+  let entry: Row | undefined;
+  if (visibility === "PUBLIC" && doc.visibility !== "PUBLIC") {
+    entry = insertPublished(doc.code, `${doc.title} published`, "DOCUMENT", currentUser(req).name);
+  }
+  res.json({ id: doc.id, visibility, published: entry ? publishedDto(entry) : null });
+});
+
+app.get("/api/staff/questions", requireStaff, (_req, res) => {
+  const rows = db.prepare("SELECT * FROM questions ORDER BY rowid").all() as Row[];
+  res.json(rows.map((q) => ({
+    id: q.id, ward: q.ward, status: q.status, question: q.question, detail: q.detail,
+    askedDate: q.asked_date, dueLabel: q.due_label, dueKind: q.due_kind,
+    contractCode: q.contract_code, contractTitle: q.contract_title, askedBy: q.asked_by,
+    draftReply: q.draft_reply ?? "", reply: q.reply ?? undefined, answeredInfo: q.answered_info ?? undefined,
+  })));
+});
+
+app.post("/api/staff/questions/:id/reply", requireStaff, (req, res) => {
+  const q = db.prepare("SELECT * FROM questions WHERE id = ?").get(req.params.id) as Row | undefined;
+  if (!q) {
+    res.status(404).json({ error: "Question not found" });
+    return;
+  }
+  const reply = String(req.body?.reply ?? "").trim();
+  if (!reply) {
+    res.status(422).json({ error: "Write a reply first — citizens see the question and your reply together." });
+    return;
+  }
+  const answeredInfo = `Answered ${DEMO_TODAY} · ${currentUser(req).name}`;
+  db.prepare("UPDATE questions SET status = 'ANSWERED', reply = ?, answered_info = ? WHERE id = ?")
+    .run(reply, answeredInfo, q.id);
+  const entry = insertPublished(q.contract_code, `Reply published (${q.id})`, "REPLY", currentUser(req).name);
+  res.json({ id: q.id, status: "ANSWERED", reply, answeredInfo, published: publishedDto(entry) });
+});
+
 /* ------------------------------- errors ------------------------------- */
 
 app.use((_req, res) => {
