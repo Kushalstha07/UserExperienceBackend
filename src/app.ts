@@ -601,6 +601,295 @@ app.post("/api/staff/questions/:id/reply", requireStaff, (req, res) => {
   res.json({ id: q.id, status: "ANSWERED", reply, answeredInfo, published: publishedDto(entry) });
 });
 
+/* ------------------------------ contractor ------------------------------ */
+
+const CONTRACTOR_NAME = "Shrestha Nirman Sewa";
+
+function myContractRows() {
+  return db
+    .prepare(`${CONTRACT_SELECT} WHERE c.contractor LIKE ? ORDER BY c.rowid`)
+    .all(`%${CONTRACTOR_NAME}%`) as Row[];
+}
+
+function paymentDto(p: Row) {
+  return {
+    bill: p.bill,
+    period: p.period,
+    amountRs: p.amount_rs,
+    amountLabel: p.amount_label ?? undefined,
+    voucher: p.voucher ?? undefined,
+    paidDate: p.paid_date ?? undefined,
+    status: p.status,
+  };
+}
+
+function submissionDto(s: Row) {
+  return {
+    date: s.date,
+    code: s.code,
+    update: s.update_text,
+    amountLabel: s.amount_label ?? undefined,
+    status: s.status,
+  };
+}
+
+app.get("/api/contractor/contracts", requireContractor, (req, res) => {
+  const q = (req.query.q as string | undefined)?.trim() || "";
+  const status = req.query.status as string | undefined;
+  const sector = req.query.sector as string | undefined;
+  let rows = myContractRows();
+  if (status) rows = rows.filter((r) => r.status === status);
+  if (sector) rows = rows.filter((r) => r.sector === sector);
+  if (q) {
+    const needle = q.toLowerCase();
+    rows = rows.filter((r) => `${r.code} ${r.title} ${r.contractor}`.toLowerCase().includes(needle));
+  }
+  res.json(rows.map(contractDto));
+});
+
+app.get("/api/contractor/dashboard", requireContractor, (_req, res) => {
+  const mine = myContractRows();
+  const active = mine.filter((r) => r.status !== "completed");
+  const flagship = mine.find((r) => r.id === "sbm-2079-w7-014");
+  const payments = flagship
+    ? (db.prepare("SELECT * FROM payments WHERE contract_id = ? ORDER BY id").all(flagship.id) as Row[])
+    : [];
+  const paidFlagship = payments.filter((p) => p.status === "PAID").reduce((a, p) => a + p.amount_rs, 0);
+  const rb4 = payments.find((p) => p.bill === "RB-4");
+  const openQueries = (
+    db.prepare("SELECT COUNT(*) AS n FROM contractor_queries WHERE status = 'OPEN'").get() as Row
+  ).n as number;
+  const submissions = (
+    db.prepare("SELECT * FROM contractor_submissions ORDER BY id DESC LIMIT 4").all() as Row[]
+  ).map(submissionDto);
+  // Bill RB-4's status line follows the real bill: paid once the office has paid it,
+  // "waiting for measurement" after a fresh claim, otherwise "with the engineer".
+  const rb4Bill = db.prepare("SELECT measured_rs, voucher FROM bills WHERE id = ?").get(billSlug("SBM/2079/W7-014", "RB-4")) as Row | undefined;
+  const rb4QueueItem =
+    rb4?.status === "PAID"
+      ? {
+          id: "rb4",
+          codeLine: "SBM/2079/W7-014 · BILL RB-4",
+          title: "Bill RB-4 has been paid",
+          detail: `${rb4.amount_label ?? `Rs ${rb4.amount_rs.toLocaleString("en-IN")} paid`} · ${rb4.voucher ?? rb4Bill?.voucher ?? "voucher issued"}`,
+          due: rb4.paid_date ?? DEMO_TODAY,
+          dueAmber: false,
+          actionLabel: "View payment record →",
+          href: "/contractor/payments",
+        }
+      : {
+          id: "rb4",
+          codeLine: "SBM/2079/W7-014 · BILL RB-4",
+          title: "Bill RB-4 is with the engineer",
+          detail: rb4
+            ? `${rb4.amount_label ?? `Rs ${rb4.amount_rs.toLocaleString("en-IN")} claimed`} · ${
+                rb4Bill?.measured_rs === null ? "waiting for the engineer's measurement" : "being measured since 2082-02-11"
+              }`
+            : "Being measured since 2082-02-11",
+          due: "2082-02-16",
+          dueAmber: false,
+          actionLabel: "View bill claim →",
+          href: "/contractor/bills",
+        };
+  res.json({
+    today: DEMO_TODAY,
+    kpis: {
+      activeContracts: active.length,
+      awaitingVerificationRs: rb4 && rb4.status !== "PAID" ? rb4.amount_rs : 0,
+      paidOnWard7Rs: paidFlagship,
+      openQueries,
+    },
+    queue: [
+      rb4QueueItem,
+      {
+        id: "joint",
+        codeLine: "SBM/2079/W7-014 · JOINT MEASUREMENT",
+        title: "Confirm footpath quantity on site",
+        detail: "S. Maharjan has asked for a joint measurement at the Chitapole stretch",
+        due: "2082-02-16 · 10:00",
+        dueAmber: true,
+        actionLabel: "Reply to engineer →",
+        href: "/contractor/queries",
+      },
+      {
+        id: "ward2",
+        codeLine: "SBM/2079/W2-063 · COMPLETED",
+        title: "Ward 2 gravel road — final bill paid",
+        detail: "Contract completed 2081-11-14 · record is closed and public",
+        due: "2081-11-14",
+        dueAmber: false,
+        actionLabel: "View payment record →",
+        href: "/contractor/payments",
+      },
+    ],
+    flagship: flagship
+      ? { dueDate: flagship.due_date, disbursedPct: flagship.disbursed_pct }
+      : null,
+    recentSubmissions: submissions,
+  });
+});
+
+app.post("/api/contractor/progress", requireContractor, (req, res) => {
+  const { contractId, work, quantity } = req.body ?? {};
+  const contract = db.prepare("SELECT * FROM contracts WHERE id = ?").get(String(contractId ?? "")) as Row | undefined;
+  if (!contract) {
+    res.status(404).json({ error: "Contract not found" });
+    return;
+  }
+  if (!String(contract.contractor ?? "").startsWith(CONTRACTOR_NAME)) {
+    res.status(403).json({ error: "You can only submit progress for your own contracts" });
+    return;
+  }
+  const text = String(work ?? "").trim();
+  if (!text) {
+    res.status(422).json({ error: "Say what was completed this week before submitting." });
+    return;
+  }
+  const update = quantity ? `${text.slice(0, 90)} — ${String(quantity).slice(0, 40)}` : text.slice(0, 120);
+  const info = db
+    .prepare("INSERT INTO contractor_submissions (date,code,contractor,update_text,amount_label,status) VALUES (?,?,?,?,?,?)")
+    .run(DEMO_TODAY, contract.code, CONTRACTOR_NAME, update, null, "WITH ENGINEER");
+  const row = db.prepare("SELECT * FROM contractor_submissions WHERE id = ?").get(info.lastInsertRowid) as Row;
+  res.status(201).json(submissionDto(row));
+});
+
+app.get("/api/contractor/bills", requireContractor, (_req, res) => {
+  const billRow = db.prepare("SELECT * FROM bills WHERE id = ?").get(billSlug("SBM/2079/W7-014", "RB-4")) as Row | undefined;
+  const meas = db.prepare("SELECT * FROM measurements WHERE bill = 'RB-4' ORDER BY id DESC LIMIT 1").get() as Row | undefined;
+  let items: any[] = [];
+  if (meas?.items_json) {
+    try { items = JSON.parse(meas.items_json); } catch { items = []; }
+  }
+  if (!items.length) {
+    items = (seedData.measurementBills as any[]).find((b) => b.bill === "RB-4")?.items ?? [];
+  }
+  const flagshipPaymentsRows = db
+    .prepare("SELECT * FROM payments WHERE contract_id = 'sbm-2079-w7-014' ORDER BY id")
+    .all() as Row[];
+  res.json({
+    bill: billRow
+      ? {
+          bill: billRow.bill,
+          code: billRow.code,
+          contractTitle: billRow.contract_title,
+          claimedRs: billRow.claimed_rs,
+          measuredRs: billRow.measured_rs,
+          retentionRs: billRow.retention_rs,
+          voucher: billRow.voucher,
+          status: billRow.status,
+        }
+      : null,
+    items,
+    payments: flagshipPaymentsRows.map(paymentDto),
+  });
+});
+
+app.post("/api/contractor/bills/rb-4/claim", requireContractor, (req, res) => {
+  const { items, note } = req.body ?? {};
+  const billRow = db.prepare("SELECT * FROM bills WHERE id = ?").get(billSlug("SBM/2079/W7-014", "RB-4")) as Row | undefined;
+  if (!billRow) {
+    res.status(404).json({ error: "Bill RB-4 not found" });
+    return;
+  }
+  // A paid bill is closed. Claiming it again would re-open a payment that has
+  // already been made, so the contractor submits the next running bill instead.
+  if (billRow.status === "PAID") {
+    res.status(409).json({ error: "Bill RB-4 has already been paid — it cannot be claimed again. Submit the next running bill instead." });
+    return;
+  }
+  if (!Array.isArray(items) || !items.length) {
+    res.status(422).json({ error: "Claim at least one item with a quantity." });
+    return;
+  }
+  const total = items.reduce((a: number, i: any) => a + Number(i.qty ?? 0) * Number(i.rateRs ?? 0), 0);
+  if (!total) {
+    res.status(422).json({ error: "Claim total is zero — check quantities" });
+    return;
+  }
+  // A fresh claim needs a fresh measurement: the engineer measures again before
+  // this bill can be verified, and the public claim line follows the new amount.
+  const claimed = Math.round(total);
+  db.prepare("UPDATE bills SET claimed_rs = ?, measured_rs = NULL, retention_rs = ?, status = 'AWAITING' WHERE id = ?")
+    .run(claimed, Math.round(claimed * 0.05), billRow.id);
+  db.prepare(
+    "UPDATE payments SET amount_rs = ?, amount_label = ? WHERE status != 'PAID' AND bill = ? AND contract_id = (SELECT id FROM contracts WHERE code = ?)"
+  ).run(claimed, `Rs ${claimed.toLocaleString("en-IN")} claimed · awaiting measurement`, billRow.bill, billRow.code);
+  const info = db
+    .prepare("INSERT INTO contractor_submissions (date,code,contractor,update_text,amount_label,status) VALUES (?,?,?,?,?,?)")
+    .run(
+      DEMO_TODAY,
+      billRow.code,
+      CONTRACTOR_NAME,
+      `Bill RB-4 claim submitted — ${items.length} item${items.length === 1 ? "" : "s"}${note ? ` · ${String(note).slice(0, 60)}` : ""}`,
+      `Rs ${Math.round(total).toLocaleString("en-IN")} claimed`,
+      "WITH ENGINEER"
+    );
+  const row = db.prepare("SELECT * FROM contractor_submissions WHERE id = ?").get(info.lastInsertRowid) as Row;
+  res.status(201).json({
+    claimedRs: Math.round(total),
+    retentionRs: Math.round(total * 0.05),
+    netRs: Math.round(total * 0.95),
+    submission: submissionDto(row),
+  });
+});
+
+app.get("/api/contractor/payments", requireContractor, (_req, res) => {
+  const mine = myContractRows();
+  const contracts = mine.map((c) => {
+    const payments = db.prepare("SELECT * FROM payments WHERE contract_id = ? ORDER BY id").all(c.id) as Row[];
+    return {
+      ...contractDto(c),
+      payments: payments.map(paymentDto),
+      paidTotalRs: payments.filter((p) => p.status === "PAID").reduce((a, p) => a + p.amount_rs, 0),
+    };
+  });
+  res.json({ contracts });
+});
+
+app.get("/api/contractor/queries", requireContractor, (_req, res) => {
+  const rows = db.prepare("SELECT * FROM contractor_queries ORDER BY date DESC, id").all() as Row[];
+  res.json(
+    rows.map((q) => ({
+      id: q.id,
+      codeLine: q.code_line,
+      code: q.code,
+      title: q.title,
+      detail: q.detail,
+      from: q.from_name,
+      date: q.date,
+      status: q.status,
+      reply: q.reply ?? undefined,
+      replyDate: q.reply_date ?? undefined,
+    }))
+  );
+});
+
+app.post("/api/contractor/queries/:id/reply", requireContractor, (req, res) => {
+  const q = db.prepare("SELECT * FROM contractor_queries WHERE id = ?").get(req.params.id) as Row | undefined;
+  if (!q) {
+    res.status(404).json({ error: "Query not found" });
+    return;
+  }
+  const reply = String(req.body?.reply ?? "").trim();
+  if (!reply) {
+    res.status(422).json({ error: "Write a reply first — confirm the joint measurement time, or say what is still unclear." });
+    return;
+  }
+  db.prepare("UPDATE contractor_queries SET reply = ?, reply_date = ? WHERE id = ?").run(reply, DEMO_TODAY, q.id);
+  res.json({ id: q.id, reply, replyDate: DEMO_TODAY });
+});
+
+app.get("/api/contractor/profile", requireContractor, (_req, res) => {
+  res.json({
+    legalName: "Shrestha Nirman Sewa Pvt. Ltd.",
+    shortName: CONTRACTOR_NAME,
+    pan: "304182776",
+    userName: "K. Shrestha",
+    userRole: "Site Engineer",
+    contracts: myContractRows().length,
+  });
+});
+
 /* ------------------------------- errors ------------------------------- */
 
 app.use((_req, res) => {
