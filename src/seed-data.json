@@ -2360,7 +2360,7 @@
     "secretary": "R. Shrestha",
     "openContracts": 13,
     "allocatedLabel": "Rs 14,20,00,000 allocated",
-    "spentLabel": "73% disbursed"
+    "spentLabel": "73% paid"
   },
   "formerVdcLookup": [
     {
@@ -2785,7 +2785,7 @@
       "id": "q-w11-comp",
       "codeLine": "SBM/2080/W11-007 · COMPLETION",
       "title": "Completion report ready to publish",
-      "detail": "School block rebuild · 96% disbursed",
+      "detail": "School block rebuild · 96% paid",
       "dueLabel": "2082-02-13",
       "dueKind": "date",
       "actionLabel": "Publish →",
