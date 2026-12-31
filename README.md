@@ -3,11 +3,14 @@
 Demo backend for the CivicTrack transparency platform: provinces, districts,
 local levels (palikas), wards and former VDC areas across all of Nepal, with a
 staff workspace (measurements, bills, documents, citizen questions, published
-updates) for ward/municipality staff.
+updates) for ward/municipality staff and a contractor workspace (progress
+submissions, bill claims, payments, engineer queries) for contracted firms.
 
 Built with Node.js + TypeScript + Express + SQLite (better-sqlite3).
 The database seeds itself on first start from `src/seed-data.json`
-(regenerate it from the frontend demo datasets with `npm run seed:export`).
+(regenerate it from the frontend demo datasets with `npm run seed:export`,
+which reads `../civictrack-frontend/src/data/*`, so that folder needs to sit
+next to this one).
 
 ## Run
 
@@ -22,7 +25,7 @@ Environment: `PORT` (default 4317), `DB_PATH` (default `data/civictrack.db`),
 
 To reset demo data: stop the server, delete `data/civictrack.db*`, start again.
 
-## Demo staff accounts
+## Demo accounts
 
 All passwords are demo-only (`ward7demo`):
 
@@ -31,6 +34,7 @@ All passwords are demo-only (`ward7demo`):
 | `maharjan@palika.gov.np` | S. Maharjan | Ward Engineer, Suryabinayak Ward 7 |
 | `rshrestha@palika.gov.np` | R. Shrestha | Ward Secretary, Suryabinayak Ward 7 |
 | `accounts@palika.gov.np` | Accounts Section | Accounts |
+| `kshrestha@shresthanirman.com.np` | K. Shrestha | Contractor, Shrestha Nirman Sewa Pvt. Ltd. |
 
 ## API summary
 
@@ -62,6 +66,18 @@ Staff (Bearer token required):
   → becoming PUBLIC writes a DOCUMENT entry to the published log
 - `GET /api/staff/questions` · `POST /api/staff/questions/:id/reply` `{ reply }`
   → marks ANSWERED and writes a REPLY entry
+
+Contractor (Bearer token required; only the signed-in firm's own data):
+
+- `GET /api/contractor/dashboard` — KPIs + the "needs you today" queue
+- `GET /api/contractor/contracts` — contracts awarded to the firm
+- `POST /api/contractor/progress` `{ contractId, work, quantity }`
+  → a submission that stays private until the ward engineer verifies it
+- `GET /api/contractor/bills` · `POST /api/contractor/bills/rb-4/claim` `{ items, note }`
+  → claims the measured bill; nothing is paid until the engineer verifies
+- `GET /api/contractor/payments` — paid bills with voucher numbers + the open claim
+- `GET /api/contractor/queries` · `POST /api/contractor/queries/:id/reply` `{ reply }`
+- `GET /api/contractor/profile` — company details, PAN and documents
 
 Dates use the demo BS calendar (`2082-02-14` = "today" in the seeded workspace).
 The frontend (`civictrack-frontend`) talks to this API first and falls back to
